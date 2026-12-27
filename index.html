@@ -63,7 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(9, 14, 26, 0.86);
+      background: rgba(9, 14, 26, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(51, 74, 120, 0.45);
     }
@@ -72,17 +72,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
-      gap: 16px;
+      min-height: 68px;
+      padding: 8px 0;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+      white-space: nowrap;
     }
 
     .brand-mark {
@@ -97,13 +100,14 @@
       font-size: 0.9rem;
       color: #fff;
       box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
-      font-size: 0.92rem;
+      gap: 20px;
+      font-size: 0.89rem;
       font-weight: 500;
       color: var(--text-soft);
     }
@@ -113,7 +117,62 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cv-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .cv-pill:hover {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: #fbbf24;
+      color: #fff;
+    }
+
+    .cv-pill.en {
+      border-color: rgba(59, 130, 246, 0.48);
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+    }
+
+    .cv-pill.en:hover {
+      background: rgba(59, 130, 246, 0.28);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+
+    .li-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(10, 102, 194, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .li-nav-btn:hover {
+      background: rgba(10, 102, 194, 0.42);
+      color: #fff;
     }
 
     .lang-switch {
@@ -129,9 +188,9 @@
       background: transparent;
       color: var(--text-muted);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -189,10 +248,20 @@
       background: rgba(245, 158, 11, 0.24);
     }
 
+    .btn-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: #34d399;
+    }
+
+    .btn-emerald:hover {
+      background: rgba(16, 185, 129, 0.25);
+    }
+
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 84px 0 68px;
+      padding: 78px 0 64px;
       background:
         radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.16), transparent 45%),
         radial-gradient(circle at 82% 15%, rgba(6, 182, 212, 0.12), transparent 40%),
@@ -261,8 +330,8 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 32px;
+      gap: 11px;
+      margin-bottom: 28px;
     }
 
     .hero-meta {
@@ -488,6 +557,20 @@
     .thumb-badge.green {
       border-color: rgba(16, 185, 129, 0.55);
       color: #6ee7b7;
+    }
+
+    .thumb-multi {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: rgba(9, 14, 26, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
     }
 
     .thumb-zoom {
@@ -752,12 +835,26 @@
       background: rgba(9, 14, 26, 0.7);
       border: 1px solid var(--border);
       font-size: 0.9rem;
+      flex-wrap: wrap;
     }
 
     .contact-row strong {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #fff;
+    }
+
+    .email-obf {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .email-sep {
+      color: var(--amber);
+      font-weight: 700;
     }
 
     .copy-btn {
@@ -848,6 +945,7 @@
     .modal-gallery-bar {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 10px;
       padding: 10px 16px;
       background: rgba(9, 14, 26, 0.9);
@@ -890,6 +988,10 @@
       background: rgba(9, 14, 26, 0.5);
     }
 
+    @media (max-width: 1120px) {
+      .nav-links { display: none; }
+    }
+
     @media (max-width: 1024px) {
       .hero-grid, .exp-layout, .contact-box { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: repeat(2, 1fr); }
@@ -898,14 +1000,14 @@
     }
 
     @media (max-width: 680px) {
-      .nav-links { display: none; }
       .projects-grid, .skills-grid { grid-template-columns: 1fr; }
       .project-card.featured { grid-column: span 1; }
       .contact-box { padding: 24px; }
+      .li-nav-btn { display: none; }
     }
 
     @media print {
-      header.navbar, .filter-bar, .thumb-zoom, .hero-actions, .copy-btn { display: none !important; }
+      header.navbar, .filter-bar, .thumb-zoom, .thumb-multi, .hero-actions, .copy-btn { display: none !important; }
       body { background: #fff; color: #111; }
     }
   </style>
@@ -928,11 +1030,13 @@
       </nav>
 
       <div class="nav-right">
+        <a href="./cv/CV_Jacek_Olesinkiewicz_FR_2026.pdf" download class="cv-pill" title="Télécharger CV Français (PDF)">⬇ CV FR</a>
+        <a href="./cv/CV_Jacek_Olesinkiewicz_EN_2026.pdf" download class="cv-pill en" title="Download English CV (PDF)">⬇ CV EN</a>
+        <a href="https://www.linkedin.com/in/jacek-olesinkiewicz-94539b290/" target="_blank" rel="noopener noreferrer" class="li-nav-btn">LinkedIn ↗</a>
         <div class="lang-switch" role="group" aria-label="Language switch">
           <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
           <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
         </div>
-        <a href="#contact" class="btn btn-primary" style="padding:8px 14px; font-size:0.84rem;" data-i18n="nav_cta">Me contacter</a>
       </div>
     </div>
   </header>
@@ -953,9 +1057,10 @@
           Développeur Senior avec plus de 20 ans d'expérience dans la conception, l'intégration et la modernisation d'applications industrielles critiques en Embarcadero Delphi et C# / .NET. Spécialisé à la croisée de l'automatisation (PLC, contrôle multi-axes), de l'acquisition radiographique / tomographie 3D, de la vision IA et des systèmes ERP/MES de production.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary" data-i18n="hero_btn_projects">Explorer mes réalisations (9)</a>
-          <a href="#experience" class="btn btn-outline" data-i18n="hero_btn_exp">Voir le parcours</a>
-          <button class="btn btn-amber" onclick="window.print()" data-i18n="hero_btn_print">Imprimer / PDF</button>
+          <a href="#projects" class="btn btn-primary" data-i18n="hero_btn_projects">Explorer mes réalisations (10)</a>
+          <a href="./cv/CV_Jacek_Olesinkiewicz_FR_2026.pdf" download class="btn btn-amber" data-i18n="hero_cv_fr">⬇ Télécharger CV (FR)</a>
+          <a href="./cv/CV_Jacek_Olesinkiewicz_EN_2026.pdf" download class="btn btn-outline" data-i18n="hero_cv_en">⬇ Download CV (EN)</a>
+          <a href="https://www.linkedin.com/in/jacek-olesinkiewicz-94539b290/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
         </div>
         <div class="hero-meta">
           <span>📍 Ans (4430), Belgique</span>
@@ -1009,12 +1114,12 @@
           <div class="section-eyebrow" data-i18n="proj_eyebrow">Portfolio Industriel &amp; Logiciel</div>
           <h2 class="section-title" data-i18n="proj_title">Réalisations &amp; Systèmes Déployés</h2>
           <p class="section-sub" data-i18n="proj_sub">
-            Cliquez sur n'importe quel projet pour afficher la vue plein écran, les détails fonctionnels et la stack technique.
+            Cliquez sur un projet pour afficher l'aperçu haute résolution, les points clés techniques et l'architecture.
           </p>
         </div>
 
         <div class="filter-bar" id="filter-bar">
-          <button class="filter-btn active" data-filter="all" data-i18n="f_all">Tous (9)</button>
+          <button class="filter-btn active" data-filter="all" data-i18n="f_all">Tous (10)</button>
           <button class="filter-btn" data-filter="ndt" data-i18n="f_ndt">NDT / RX &amp; IA</button>
           <button class="filter-btn" data-filter="erp" data-i18n="f_erp">ERP / MES &amp; Usine</button>
           <button class="filter-btn" data-filter="plc" data-i18n="f_plc">PLC &amp; Machines</button>
@@ -1064,30 +1169,33 @@
           <div class="section-eyebrow" data-i18n="ct_eyebrow">Contact Recruteurs</div>
           <h2 class="section-title" data-i18n="ct_title">Discutons de vos projets industriels ou ERP</h2>
           <p class="section-sub" data-i18n="ct_sub" style="margin-bottom: 22px;">
-            Disponible pour des opportunités Senior Delphi / .NET / Automatisation industrielle (Sur site en Belgique, Hybride ou Remote). Références professionnelles disponibles sur demande.
+            Disponible pour des postes Senior Delphi / .NET / Automatisation industrielle (Sur site en Belgique, Hybride ou Remote). Références vérifiables et téléphone disponibles sur demande.
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <a href="mailto:j.olesinkiewicz@gmail.com" class="btn btn-primary" data-i18n="ct_mail_btn">Envoyer un e-mail</a>
-            <a href="https://github.com/jolesin" target="_blank" rel="noopener" class="btn btn-outline">GitHub · @jolesin</a>
-            <!-- Remplacez l'URL ci-dessous par votre lien LinkedIn exact -->
-            <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-primary" onclick="openMail()" data-i18n="ct_mail_btn">Envoyer un e-mail</button>
+            <a href="https://www.linkedin.com/in/jacek-olesinkiewicz-94539b290/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn ↗</a>
+            <a href="https://github.com/jolesin" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub · @jolesin</a>
+            <a href="./cv/CV_Jacek_Olesinkiewicz_FR_2026.pdf" download class="btn btn-amber">⬇ CV FR</a>
+            <a href="./cv/CV_Jacek_Olesinkiewicz_EN_2026.pdf" download class="btn btn-emerald">⬇ CV EN</a>
           </div>
         </div>
 
         <div class="contact-items">
           <div class="contact-row">
             <div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Email</div>
-              <strong>j.olesinkiewicz@gmail.com</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="ct_email_lbl">Email (anti-spam)</div>
+              <div class="email-obf" aria-label="Email address">
+                j.olesinkiewicz <span class="email-sep">[at]</span> gmail <span class="email-sep">[dot]</span> com
+              </div>
             </div>
-            <button class="copy-btn" onclick="copyText('j.olesinkiewicz@gmail.com', this)" data-i18n="copy_btn">Copier</button>
+            <button type="button" class="copy-btn" onclick="copyEmail(this)" data-i18n="copy_btn">Copier</button>
           </div>
           <div class="contact-row">
             <div>
               <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="ct_phone">Téléphone</div>
-              <strong>+32 477 36 81 26</strong>
+              <strong>+32 *** ** ** **</strong>
             </div>
-            <a href="tel:+32477368126" class="copy-btn" data-i18n="call_btn">Appeler</a>
+            <span style="font-size:0.76rem; color:var(--text-muted); font-weight:600;" data-i18n="phone_on_req">Sur demande par e-mail</span>
           </div>
           <div class="contact-row">
             <div>
@@ -1103,7 +1211,7 @@
 
   <footer>
     <div class="container">
-      <span data-i18n="footer_text">© 2026 Jacek Olesinkiewicz — Portfolio Senior Delphi, Industrial Automation &amp; ERP/MES · Hébergé sur GitHub Pages</span>
+      <span data-i18n="footer_text">© 2026 Jacek Olesinkiewicz — Portfolio Senior Delphi, Automatisation Industrielle &amp; ERP/MES · jolesin.github.io</span>
     </div>
   </footer>
 
@@ -1135,19 +1243,47 @@
   </div>
 
   <script>
+    /* Anti-spam email assembly (no raw email address in HTML source) */
+    function getContactEmail() {
+      const u = ['j', 'olesinkiewicz'].join('.');
+      const d = ['gmail', 'com'].join('.');
+      return u + String.fromCharCode(64) + d;
+    }
+
+    function openMail() {
+      const addr = getContactEmail();
+      window.location.href = 'mai' + 'lto:' + addr + '?subject=Contact%20Portfolio%20-%20jolesin.github.io';
+    }
+
+    function copyEmail(btn) {
+      const addr = getContactEmail();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = addr;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const orig = UI_TEXT[currentLang].copy_btn;
+      btn.textContent = UI_TEXT[currentLang].copied_btn;
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    }
+
     const UI_TEXT = {
       fr: {
         nav_projects: "Réalisations",
         nav_skills: "Compétences",
         nav_experience: "Parcours",
         nav_contact: "Contact",
-        nav_cta: "Me contacter",
         hero_badge: "Ans (Liège), Belgique · Sur site / Hybride / Remote",
         hero_role: "Senior Delphi Developer · Logiciels Industriels, PLC (CODESYS) & ERP/MES",
         hero_desc: "Développeur Senior avec plus de 20 ans d'expérience dans la conception, l'intégration et la modernisation d'applications industrielles critiques en Embarcadero Delphi et C# / .NET. Spécialisé à la croisée de l'automatisation (PLC, contrôle multi-axes), de l'acquisition radiographique / tomographie 3D, de la vision IA et des systèmes ERP/MES de production.",
-        hero_btn_projects: "Explorer mes réalisations (9)",
-        hero_btn_exp: "Voir le parcours",
-        hero_btn_print: "Imprimer / PDF",
+        hero_btn_projects: "Explorer mes réalisations (10)",
+        hero_cv_fr: "⬇ Télécharger CV (FR)",
+        hero_cv_en: "⬇ Download CV (EN)",
         meta_license: "Permis A & B (véhicule personnel)",
         card_label: "Profil Technique Clé",
         m1: "Années d'expérience",
@@ -1157,7 +1293,7 @@
         proj_eyebrow: "Portfolio Industriel & Logiciel",
         proj_title: "Réalisations & Systèmes Déployés",
         proj_sub: "Cliquez sur un projet pour afficher l'aperçu haute résolution, les points clés techniques et l'architecture.",
-        f_all: "Tous (9)",
+        f_all: "Tous (10)",
         f_ndt: "NDT / RX & IA",
         f_erp: "ERP / MES & Usine",
         f_plc: "PLC & Machines",
@@ -1167,15 +1303,17 @@
         exp_title: "Parcours & Formation",
         ct_eyebrow: "Contact Recruteurs",
         ct_title: "Discutons de vos projets industriels ou ERP",
-        ct_sub: "Disponible pour des postes Senior Delphi / .NET / Automatisation industrielle (Sur site en Belgique, Hybride ou Remote). Références vérifiables disponibles sur demande.",
+        ct_sub: "Disponible pour des postes Senior Delphi / .NET / Automatisation industrielle (Sur site en Belgique, Hybride ou Remote). Références vérifiables et téléphone disponibles sur demande.",
         ct_mail_btn: "Envoyer un e-mail",
+        ct_email_lbl: "Email (protection anti-spam)",
         ct_phone: "Téléphone",
+        phone_on_req: "Sur demande par e-mail",
         ct_loc: "Localisation",
         copy_btn: "Copier",
         copied_btn: "Copié !",
-        call_btn: "Appeler",
-        footer_text: "© 2026 Jacek Olesinkiewicz — Portfolio Senior Delphi, Automatisation Industrielle & ERP/MES · GitHub Pages",
+        footer_text: "© 2026 Jacek Olesinkiewicz — Portfolio Senior Delphi, Automatisation Industrielle & ERP/MES · jolesin.github.io",
         zoom_label: "Voir détails ↗",
+        views_label: "2 vues",
         m_prev: "← Projet précédent",
         m_next: "Projet suivant →"
       },
@@ -1184,13 +1322,12 @@
         nav_skills: "Skills",
         nav_experience: "Experience",
         nav_contact: "Contact",
-        nav_cta: "Get in Touch",
         hero_badge: "Ans (Liège), Belgium · On-site / Hybrid / Remote",
         hero_role: "Senior Delphi Developer · Industrial Software, PLC (CODESYS) & ERP/MES",
         hero_desc: "Senior Software Developer with 20+ years of experience designing, building, and modernizing mission-critical desktop and industrial applications in Embarcadero Delphi, enhanced by .NET (C#) integration. Focused on industrial automation, PLC machine control, real-time X-ray / 3D tomography acquisition, AI vision, and manufacturing ERP/MES.",
-        hero_btn_projects: "Explore Projects (9)",
-        hero_btn_exp: "View Career Path",
-        hero_btn_print: "Print / Save PDF",
+        hero_btn_projects: "Explore Projects (10)",
+        hero_cv_fr: "⬇ Download CV (FR)",
+        hero_cv_en: "⬇ Download CV (EN)",
         meta_license: "Driving License Cat. A & B (own vehicle)",
         card_label: "Key Engineering Profile",
         m1: "Years of experience",
@@ -1200,7 +1337,7 @@
         proj_eyebrow: "Industrial & Software Portfolio",
         proj_title: "Selected Projects & Production Systems",
         proj_sub: "Click any project card to open the full-resolution preview, technical breakdown, and architecture stack.",
-        f_all: "All (9)",
+        f_all: "All (10)",
         f_ndt: "NDT / X-Ray & AI",
         f_erp: "ERP / MES & Factory",
         f_plc: "PLC & Machines",
@@ -1210,15 +1347,17 @@
         exp_title: "Experience & Education",
         ct_eyebrow: "Recruiter Contact",
         ct_title: "Let's discuss your industrial software or ERP needs",
-        ct_sub: "Open to Senior Delphi / .NET / Industrial Automation roles (On-site in Belgium, Hybrid, or Remote). Professional references available upon request.",
+        ct_sub: "Open to Senior Delphi / .NET / Industrial Automation roles (On-site in Belgium, Hybrid, or Remote). Verified references and phone number available upon request.",
         ct_mail_btn: "Send an Email",
+        ct_email_lbl: "Email (anti-spam obfuscated)",
         ct_phone: "Phone",
+        phone_on_req: "Available via email",
         ct_loc: "Location",
         copy_btn: "Copy",
         copied_btn: "Copied!",
-        call_btn: "Call",
-        footer_text: "© 2026 Jacek Olesinkiewicz — Senior Delphi, Industrial Automation & ERP/MES Portfolio · GitHub Pages",
+        footer_text: "© 2026 Jacek Olesinkiewicz — Senior Delphi, Industrial Automation & ERP/MES Portfolio · jolesin.github.io",
         zoom_label: "View details ↗",
+        views_label: "2 views",
         m_prev: "← Previous Project",
         m_next: "Next Project →"
       }
@@ -1329,24 +1468,75 @@
         featured: false,
         cats: ["ndt", "plc"],
         badgeColor: "green",
-        images: [{ src: "./jolesin_09.jpeg", labelFr: "Acquisition LineScan", labelEn: "LineScan Acquisition" }],
+        images: [{ src: "./jolesin_09.jpeg", labelFr: "Scan Surface & Préhenseur Ventouse", labelEn: "Surface Scan & Vacuum Gripper" }],
         catFr: "Vision Industrielle & Robotique",
         catEn: "Industrial Vision & Robotics",
-        titleFr: "LineScan — Caméra Linéaire & Scan de Surface pour Préhenseur",
-        titleEn: "LineScan — Linear Camera & Surface Scan for Suction Gripper",
-        summaryFr: "Système d'acquisition ligne par ligne synchronisé par encodeur pour l'inspection de surface haute résolution et la cartographie de zones planes dédiée à la prise automatisée par ventouse (préhenseur).",
-        summaryEn: "Encoder-synchronized line-scan camera acquisition system for high-resolution surface inspection and flat-zone mapping to guide automated vacuum suction grippers.",
+        titleFr: "LineScan — Scan Surface & Guidage Préhenseur à Ventouse",
+        titleEn: "LineScan — Linear Surface Scan & Vacuum Suction Gripper Guidance",
+        summaryFr: "Caméra linéaire sur ligne d'assemblage scannant la forme et la topographie de surface de chaque pièce en défilement afin de calculer la zone plane optimale de préhension pour un bras robotisé à ventouse.",
+        summaryEn: "Assembly-line linear camera scanning the exact contour and surface topography of moving components to compute safe, optimal flat pick coordinates for an articulated vacuum suction gripper.",
         bulletsFr: [
-          "Acquisition synchronisée encodeur : Reconstitution continue sans déformation d'images haute résolution sur convoyeur en mouvement.",
-          "Détection de défauts & zones de prise : Analyse de la surface pour détecter défauts/anomalies et calculer avec précision la zone idéale de saisie par préhenseur à ventouse.",
-          "Intégration ligne automatisée : Transmission des coordonnées et du statut d'alignement vers l'automate de manutention en temps réel."
+          "Scan linéaire en mouvement : Reconstitution précise du contour et de la géométrie de surface des pièces sur convoyeur sans arrêter la ligne.",
+          "Calcul de la zone de prise ventouse : Détection automatique de la surface plane idéale (coordonnées X / Y) garantissant l'étanchéité et la stabilité de la prise par vide.",
+          "Pilotage robot / PLC en temps réel : Envoi immédiat des coordonnées de saisie et du feu vert « Prêt pour prise » vers le contrôleur du bras manipulateur."
         ],
         bulletsEn: [
-          "Encoder-Synchronized Capture: Distortion-free continuous high-resolution image stitching from industrial line-scan cameras over moving conveyors.",
-          "Surface Inspection & Grip-Zone Mapping: Analyzes part geometry and surface quality to locate safe, optimal pick coordinates for vacuum suction grippers.",
-          "Automated Line Integration: Real-time transmission of alignment status and pick coordinates directly to the handling PLC."
+          "On-the-Fly Linear Scanning: Reconstructs the exact 2D/3D contour and surface profile of moving parts on an assembly conveyor without halting production.",
+          "Optimal Vacuum Grip Zone: Automatically detects the flattest safe gripping area (X / Y pick coordinates) ensuring reliable vacuum seal and zero dropped parts.",
+          "Real-Time Robot / PLC Handshake: Streams verified pick coordinates and ready-to-pick status straight to the articulated arm controller."
         ],
-        tags: ["Delphi", "Line-Scan Camera", "Encoder Sync", "Computer Vision", "Suction Gripper", "PLC Interface"]
+        tags: ["Delphi", "Line-Scan Camera", "Surface Mapping", "Vacuum Gripper", "Robot Guidance", "PLC Interface"]
+      },
+      {
+        id: "prodscreen",
+        featured: false,
+        cats: ["erp", "plc"],
+        badgeColor: "amber",
+        images: [
+          { src: "./jolesin_04.jpeg", labelFr: "Poste Assemblage (Plan + Nomenclature)", labelEn: "Assembly Station (CAD + BOM)" },
+          { src: "./jolesin_11.jpeg", labelFr: "Poste Découpe / Parcloses", labelEn: "Saw / Glazing-Bead Station" }
+        ],
+        catFr: "MES · Écrans Atelier (2 vues)",
+        catEn: "MES · Shop-Floor HMIs (2 views)",
+        titleFr: "Postes Atelier — Écran Assemblage & Écran Découpe Parcloses",
+        titleEn: "Shop-Floor MES — Assembly Station & Saw / Glazing-Bead Operator Screens",
+        summaryFr: "Suite d'écrans opérateurs déployés sur les postes d'une usine de menuiserie : d'un côté l'écran d'assemblage (plan coté, nomenclature par onglets, racks, contrôle qualité), de l'autre l'écran pilarz/découpe des parcloses par barres.",
+        summaryEn: "Dedicated shop-floor MES screens for window/door manufacturing: an Assembly workstation (CAD drawing, tabbed BOM, rack assignment, quality/incident controls) paired with a Saw/Glazing-Bead operator interface.",
+        bulletsFr: [
+          "Poste Assemblage : Scan code-barres de l'ordre, affichage du plan coté (ex. 1030 × 2440 mm), surbrillance quincaillerie, nomenclature filtrée (Assemblage, Joints, Ferrage, HST) et boutons Message / Contrôle Qualité / Incident.",
+          "Poste Découpe / Parcloses : Regroupement optimisé par barres (ex. 6760 mm), liste détaillée des coupes (zone, angle 90°, longueur précise au dixième de mm), affectation Rack et validation pièce par pièce.",
+          "Traçabilité temps réel MySQL : Chronométrage Démarrer / Pause / Reprendre / Terminer et synchronisation instantanée entre postes de découpe, assemblage et expédition."
+        ],
+        bulletsEn: [
+          "Assembly Workstation: Barcode order scan displaying dimensioned CAD elevation (e.g. 1030 × 2440 mm), highlighted hardware, categorized parts list (Assembly, Gaskets, Hardware, HST), and Quality / Incident triggers.",
+          "Saw / Glazing-Bead Station: Multi-bar cut optimization (e.g. 6760 mm stock lengths), piece-by-piece cut queue (zone, 90° angle, 0.1 mm precision), rack assignment, and instant cut confirmation.",
+          "Real-Time MySQL Traceability: Start / Pause / Resume / Finish tracking synchronizing cutting, assembly, and dispatch workstations live."
+        ],
+        tags: ["Delphi VCL", "MySQL", "Shop-Floor MES", "CAD Preview", "Barcode Scan", "Multi-Bar Cutting"]
+      },
+      {
+        id: "prodline",
+        featured: true,
+        cats: ["erp", "plc"],
+        badgeColor: "green",
+        images: [{ src: "./jolesin_12.jpeg", labelFr: "Ligne Automatisée Complète", labelEn: "Complete Automated Line" }],
+        catFr: "Automatisation Usine · ERP ↔ PLC",
+        catEn: "Factory Automation · ERP ↔ PLC",
+        titleFr: "Ligne Automatisée — Découpe, CNC, Soudure & Racks Châssis",
+        titleEn: "Automated Production Line — Saw, CNC, Welding & Frame Racks",
+        summaryFr: "Orchestration logicielle complète d'une ligne de production de fenêtres et portes : de la découpe des profilés et des convoyeurs à rouleaux jusqu'au centre d'usinage CNC, la soudeuse 4 têtes et le stockage des châssis finis sur racks.",
+        summaryEn: "End-to-end software orchestration of an automated window & door production line: from profile cutting and roller conveyors through multi-axis CNC machining and 4-head welding down to finished frames on transport racks.",
+        bulletsFr: [
+          "Flux continu multi-machines : Transmission automatique des listes de débit ERP vers la scie de découpe, suivi des profilés sur convoyeurs, pilotage du centre CNC et alimentation de la soudeuse multi-têtes.",
+          "Synchronisation PLC & Bases SQL : Échanges temps réel avec les automates de ligne et les postes opérateurs pour garantir la bonne pièce au bon moment sur chaque station.",
+          "Gestion des racks en sortie : Affectation automatique des châssis soudés sur les chevalets / racks de transport en vue du ferrage, du vitrage et de l'expédition sous 48h."
+        ],
+        bulletsEn: [
+          "End-to-End Multi-Machine Flow: Automated ERP cut-list dispatch to the cutting saw, profile tracking across roller conveyors, CNC machining center integration, and 4-head frame welding synchronization.",
+          "PLC & SQL Synchronization: Real-time communication linking line PLCs and workshop terminals so every profile and frame stays traceable across every station.",
+          "Finished Frame Rack Allocation: Automatic assignment of welded window frames onto steel A-frame transport racks ready for hardware, glazing, and 48-hour dispatch."
+        ],
+        tags: ["Delphi / C#", "ERP / MES", "PLC Integration", "CNC Machining", "4-Head Welder", "Conveyor Sync", "MySQL"]
       },
       {
         id: "sawcontrol",
@@ -1397,30 +1587,6 @@
         tags: ["Delphi", "Barcode Scanner", "MySQL", "Visual Rack Map", "Glazing Logistics", "Shop-Floor HMI"]
       },
       {
-        id: "prodscreen",
-        featured: false,
-        cats: ["erp"],
-        badgeColor: "amber",
-        images: [{ src: "./jolesin_04.jpeg", labelFr: "Écran Production Live", labelEn: "Live Production Screen" }],
-        catFr: "MES / Écran Atelier",
-        catEn: "MES / Shop-Floor Screen",
-        titleFr: "Atelier Menuiserie — Écran de Production & Suivi Postes en Direct",
-        titleEn: "Joinery Shop-Floor — Live Production & Workstation Dashboard",
-        summaryFr: "Tableau de bord temps réel déployé sur les écrans d'atelier de fabrication de fenêtres et portes : KPI journaliers, plans cotés de l'ordre actif et avancement par poste (Découpe, Soudure, Ferrage, Vitrage, Expédition).",
-        summaryEn: "Real-time shop-floor display deployed across window & door production halls: daily throughput KPIs, dimensioned drawings of the active order, and live progress across Cutting, Welding, Hardware, Glazing & Dispatch.",
-        bulletsFr: [
-          "Pilotage visuel en direct : Compteurs journaliers (Unités/jour, En cours, Terminées, Taux de rendement) actualisés automatiquement depuis les postes.",
-          "Plan coté de l'ordre actif : Affichage clair des menuiseries en cours de fabrication avec cotes principales pour limiter les erreurs de montage.",
-          "Synchronisation multi-postes : Agrégation automatique des scans opérateurs de la découpe jusqu'à l'expédition (cycle 48h)."
-        ],
-        bulletsEn: [
-          "Live KPI Telemetry: Daily units, in-progress, completed count, and efficiency rate refreshed automatically from shop-floor terminals.",
-          "Dimensioned Active Order Drawing: Displays clear frame and door schematics with key dimensions right on the shop-floor screen.",
-          "Multi-Station Sync: Aggregates operator barcode scans from Cutting and Welding through Hardware, Glazing, and 48-hour Dispatch."
-        ],
-        tags: ["Delphi / C#", "MySQL", "MES Dashboard", "Shop-Floor TV", "Real-Time KPI"]
-      },
-      {
         id: "arch",
         featured: false,
         cats: ["plc", "ndt"],
@@ -1454,11 +1620,11 @@
         },
         {
           title: "Industrie, PLC & Machines", dot: "green",
-          items: ["PLC CODESYS & intégration sécurité", "Modbus TCP/RTU, CANopen, TCP/IP", "Contrôle d'axes & asservissement", "IHM industrielles tactiles", "Pilotes machines & scies CNC"]
+          items: ["PLC CODESYS & intégration sécurité", "Modbus TCP/RTU, CANopen, TCP/IP", "Contrôle d'axes & asservissement", "IHM industrielles tactiles", "Pilotes machines, CNC & scies"]
         },
         {
           title: "Acquisition, Imagerie & IA", dot: "cyan",
-          items: ["Acquisition RX & caméras temps réel", "Tomographie 3D (FDK / coupes MPR)", "Vision industrielle & IA (AIDetect)", "Caméras linéaires & synchro encodeur", "Algorithmes conformité ASTM"]
+          items: ["Acquisition RX & caméras temps réel", "Tomographie 3D (FDK / coupes MPR)", "Vision industrielle & IA (AIDetect)", "Caméras linéaires & préhension robot", "Algorithmes conformité ASTM"]
         },
         {
           title: "ERP / MES & Bases de Données", dot: "amber",
@@ -1472,11 +1638,11 @@
         },
         {
           title: "Industrial & PLC Control", dot: "green",
-          items: ["CODESYS PLC & safety interlocks", "Modbus TCP/RTU, CANopen, TCP/IP", "Multi-axis servo motion control", "Touch-friendly industrial HMIs", "Direct machine & CNC saw drivers"]
+          items: ["CODESYS PLC & safety interlocks", "Modbus TCP/RTU, CANopen, TCP/IP", "Multi-axis servo motion control", "Touch-friendly industrial HMIs", "Machine, CNC & saw drivers"]
         },
         {
           title: "Acquisition, Imaging & AI", dot: "cyan",
-          items: ["Real-time X-ray & camera acquisition", "3D CT Tomography (FDK / MPR slices)", "AI defect detection (AIDetect)", "Line-scan cameras & encoder sync", "ASTM quality compliance algorithms"]
+          items: ["Real-time X-ray & camera acquisition", "3D CT Tomography (FDK / MPR slices)", "AI defect detection (AIDetect)", "Line-scan cameras & gripper guidance", "ASTM quality compliance algorithms"]
         },
         {
           title: "ERP / MES & Databases", dot: "amber",
@@ -1530,7 +1696,7 @@
           company: "Ekookna — Racibórz, Pologne",
           period: "2013 – 2017",
           bullets: [
-            "Bases de données, pilotes machines et applications d'atelier (écrans de production, tri vitrage, magasin, logistique) pour l'un des plus grands fabricants de menuiseries en Europe (division aluminium)."
+            "Bases de données, pilotes machines et applications d'atelier (écrans d'assemblage et découpe, tri vitrage, magasin, logistique) pour l'un des plus grands fabricants de menuiseries en Europe (division aluminium)."
           ]
         },
         {
@@ -1594,7 +1760,7 @@
           company: "Ekookna — Racibórz, Poland",
           period: "2013 – 2017",
           bullets: [
-            "Designed databases, machine drivers, and shop-floor applications (production screens, glass sorting, warehouse, logistics) for one of Europe's largest window & door manufacturers."
+            "Designed databases, machine drivers, and shop-floor applications (assembly & saw screens, glass sorting, warehouse, logistics) for one of Europe's largest window & door manufacturers."
           ]
         },
         {
@@ -1626,7 +1792,7 @@
         langs: [
           ["Polonais", "Langue maternelle"],
           ["Anglais", "Courant (C1)"],
-          ["Français", "A2 (DELF) → B1 en cours"],
+          ["Français", "A2 (DELF A1 & A2) → B1"],
           ["Néerlandais", "Débutant (cours UE1 Liège)"]
         ],
         intTitle: "Centres d'intérêt",
@@ -1641,7 +1807,7 @@
         langs: [
           ["Polish", "Native"],
           ["English", "Fluent (C1)"],
-          ["French", "A2 (DELF) → progressing to B1"],
+          ["French", "A2 (DELF A1 & A2) → B1"],
           ["Dutch", "Beginner (UE1 course, Liège)"]
         ],
         intTitle: "Interests",
@@ -1686,12 +1852,16 @@
         const summary = currentLang === "fr" ? p.summaryFr : p.summaryEn;
         const cat = currentLang === "fr" ? p.catFr : p.catEn;
         const zoomTxt = UI_TEXT[currentLang].zoom_label;
+        const multiBadge = p.images.length > 1
+          ? `<span class="thumb-multi">⊞ ${UI_TEXT[currentLang].views_label}</span>`
+          : "";
         const featClass = (currentFilter === "all" && p.featured) ? " featured" : "";
         return `
           <article class="project-card${featClass}" onclick="openModal(${idx})">
             <div class="project-thumb">
               <img src="${p.images[0].src}" alt="${title}" loading="lazy" />
               <span class="thumb-badge ${p.badgeColor}">${cat}</span>
+              ${multiBadge}
               <span class="thumb-zoom">${zoomTxt}</span>
             </div>
             <div class="project-body">
@@ -1807,15 +1977,8 @@
       btn.classList.add("active");
     }
 
-    function copyText(text, btn) {
-      navigator.clipboard?.writeText(text);
-      const orig = UI_TEXT[currentLang].copy_btn;
-      btn.textContent = UI_TEXT[currentLang].copied_btn;
-      setTimeout(() => { btn.textContent = orig; }, 1600);
-    }
-
     // Filter button handlers
-    document.querySelectorAll(".filter-btn").forEach(btn => {
+    document.querySelectorAll("#filter-bar .filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#filter-bar .filter-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
