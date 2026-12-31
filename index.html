@@ -988,6 +988,24 @@
       background: rgba(9, 14, 26, 0.5);
     }
 
+
+    /* Discreet bottom visit counter */
+    .silent-counter-wrap {
+      text-align: center;
+      padding: 0 0 18px;
+      user-select: none;
+    }
+    .silent-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #1e293b;
+      letter-spacing: 0.08em;
+      transition: color 0.25s ease;
+    }
+    .silent-counter:hover {
+      color: #64748b;
+    }
+
     @media (max-width: 1120px) {
       .nav-links { display: none; }
     }
@@ -2026,6 +2044,32 @@
       let saved = null;
       try { saved = localStorage.getItem("jolesin_lang"); } catch(e) {}
       setLang(urlLang || saved || "fr");
+    })();
+  </script>
+
+  <!-- Discreet personal visit counter (powered by GoatCounter: goatcounter.com) -->
+  <div class="silent-counter-wrap" aria-hidden="true">
+    <br /><br /><br /><br /><br />
+    <span id="silent-counter" class="silent-counter"></span>
+  </div>
+
+  <script data-goatcounter="https://jolesin.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script>
+    (function loadSilentCounter() {
+      const GC_CODE = "jolesin"; // Zmień, jeśli na goatcounter.com wybierzesz inną nazwę
+      if (!GC_CODE || location.protocol === "file:") return;
+      setTimeout(function () {
+        fetch("https://" + GC_CODE + ".goatcounter.com/counter/TOTAL.json")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.count) {
+              var el = document.getElementById("silent-counter");
+              if (el) el.textContent = d.count;
+            }
+          })
+          .catch(function () {});
+      }, 900);
     })();
   </script>
 </body>
