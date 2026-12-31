@@ -1187,7 +1187,7 @@
           <div class="section-eyebrow" data-i18n="ct_eyebrow">Contact Recruteurs</div>
           <h2 class="section-title" data-i18n="ct_title">Discutons de vos projets industriels ou ERP</h2>
           <p class="section-sub" data-i18n="ct_sub" style="margin-bottom: 22px;">
-            Disponible pour des postes Senior Delphi / .NET / Automatisation industrielle (Sur site en Belgique, Hybride ou Remote). Références vérifiables et téléphone disponibles sur demande.
+            Disponible pour des postes Senior Delphi / .NET / Automatisation industrielle (Sur site en Belgique, Hybride ou Remote). Références vérifiables disponibles sur demande.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <button type="button" class="btn btn-primary" onclick="openMail()" data-i18n="ct_mail_btn">Envoyer un e-mail</button>
@@ -1210,10 +1210,10 @@
           </div>
           <div class="contact-row">
             <div>
-              <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="ct_phone">Téléphone</div>
-              <strong>+32 *** ** ** **</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="ct_phone">Téléphone (anti-spam)</div>
+              <strong id="phone-display">+32 *** ** ** **</strong>
             </div>
-            <span style="font-size:0.76rem; color:var(--text-muted); font-weight:600;" data-i18n="phone_on_req">Sur demande par e-mail</span>
+            <button type="button" class="copy-btn" id="phone-btn" onclick="handlePhoneBtn(this)" data-i18n="show_phone_btn">Afficher</button>
           </div>
           <div class="contact-row">
             <div>
@@ -1261,7 +1261,22 @@
   </div>
 
   <script>
-    /* Anti-spam email assembly (no raw email address in HTML source) */
+    /* Anti-spam email & phone assembly (no raw email/phone in HTML source) */
+    let phoneRevealed = false;
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+    }
+
     function getContactEmail() {
       const u = ['j', 'olesinkiewicz'].join('.');
       const d = ['gmail', 'com'].join('.');
@@ -1274,20 +1289,40 @@
     }
 
     function copyEmail(btn) {
-      const addr = getContactEmail();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(addr);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = addr;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
+      copyToClipboard(getContactEmail());
       const orig = UI_TEXT[currentLang].copy_btn;
       btn.textContent = UI_TEXT[currentLang].copied_btn;
       setTimeout(() => { btn.textContent = orig; }, 1600);
+    }
+
+    function getContactPhoneParts() {
+      const k = 17;
+      return [49, 494, 53, 98, 43].map(n => String(n - k));
+    }
+
+    function getContactPhone() {
+      return '+' + getContactPhoneParts().join(' ');
+    }
+
+    function getContactPhoneHref() {
+      return 'te' + 'l:+' + getContactPhoneParts().join('');
+    }
+
+    function handlePhoneBtn(btn) {
+      const num = getContactPhone();
+      if (!phoneRevealed) {
+        phoneRevealed = true;
+        const disp = document.getElementById('phone-display');
+        if (disp) {
+          disp.innerHTML = `<a href="${getContactPhoneHref()}" style="color:#fff;">${num}</a>`;
+        }
+        btn.textContent = UI_TEXT[currentLang].copy_btn;
+      } else {
+        copyToClipboard(num);
+        const orig = UI_TEXT[currentLang].copy_btn;
+        btn.textContent = UI_TEXT[currentLang].copied_btn;
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }
     }
 
     const UI_TEXT = {
@@ -1321,11 +1356,11 @@
         exp_title: "Parcours & Formation",
         ct_eyebrow: "Contact Recruteurs",
         ct_title: "Discutons de vos projets industriels ou ERP",
-        ct_sub: "Disponible pour des postes Senior Delphi / .NET / Automatisation industrielle (Sur site en Belgique, Hybride ou Remote). Références vérifiables et téléphone disponibles sur demande.",
+        ct_sub: "Disponible pour des postes Senior Delphi / .NET / Automatisation industrielle (Sur site en Belgique, Hybride ou Remote). Références vérifiables disponibles sur demande.",
         ct_mail_btn: "Envoyer un e-mail",
         ct_email_lbl: "Email (protection anti-spam)",
-        ct_phone: "Téléphone",
-        phone_on_req: "Sur demande par e-mail",
+        ct_phone: "Téléphone (protection anti-spam)",
+        show_phone_btn: "Afficher",
         ct_loc: "Localisation",
         copy_btn: "Copier",
         copied_btn: "Copié !",
@@ -1365,11 +1400,11 @@
         exp_title: "Experience & Education",
         ct_eyebrow: "Recruiter Contact",
         ct_title: "Let's discuss your industrial software or ERP needs",
-        ct_sub: "Open to Senior Delphi / .NET / Industrial Automation roles (On-site in Belgium, Hybrid, or Remote). Verified references and phone number available upon request.",
+        ct_sub: "Open to Senior Delphi / .NET / Industrial Automation roles (On-site in Belgium, Hybrid, or Remote). Verified references available upon request.",
         ct_mail_btn: "Send an Email",
         ct_email_lbl: "Email (anti-spam obfuscated)",
-        ct_phone: "Phone",
-        phone_on_req: "Available via email",
+        ct_phone: "Phone (anti-spam obfuscated)",
+        show_phone_btn: "Show",
         ct_loc: "Location",
         copy_btn: "Copy",
         copied_btn: "Copied!",
@@ -1874,6 +1909,10 @@
         const key = el.getAttribute("data-i18n");
         if (UI_TEXT[currentLang][key]) el.textContent = UI_TEXT[currentLang][key];
       });
+      const phoneBtn = document.getElementById("phone-btn");
+      if (phoneBtn && phoneRevealed) {
+        phoneBtn.textContent = UI_TEXT[currentLang].copy_btn;
+      }
 
       renderProjects();
       renderSkills();
